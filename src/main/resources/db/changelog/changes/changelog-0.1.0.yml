@@ -1,0 +1,48 @@
+databaseChangeLog:
+
+  - changeSet:
+      id: 001-create-user-table
+      author: maziyar
+
+      changes:
+        - createTable:
+            tableName: rt_resume
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: skill
+                  type: varchar(500)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: experience
+                  type: varchar(500)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: summary
+                  type: varchar(500)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: certificate
+                  type: varchar(500)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp without time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: modified_at
+                  type: timestamp without time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
