@@ -2,8 +2,7 @@ databaseChangeLog:
 
   - changeSet:
       id: 001-create-user-table
-      author: maziyar
-
+      author: Maziyar
       changes:
         - createTable:
             tableName: rt_resume
@@ -15,23 +14,23 @@ databaseChangeLog:
                     primaryKey: true
                     nullable: false
               - column:
-                  name: skill
-                  type: varchar(500)
+                  name: skills
+                  type: varchar(5000)
                   constraints:
                     nullable: false
               - column:
-                  name: experience
-                  type: varchar(500)
+                  name: experiences
+                  type: varchar(50000)
                   constraints:
                     nullable: false
               - column:
                   name: summary
-                  type: varchar(500)
+                  type: varchar(5000)
                   constraints:
                     nullable: false
               - column:
-                  name: certificate
-                  type: varchar(500)
+                  name: certificates
+                  type: varchar(5000)
                   constraints:
                     nullable: false
               - column:
@@ -46,3 +45,286 @@ databaseChangeLog:
                   defaultValueComputed: CURRENT_TIMESTAMP
                   constraints:
                     nullable: false
+
+  - changeSet:
+      id: 002-insert-default-resume
+      author: Maziyar
+      changes:
+        - insert:
+            tableName: rt_resume
+            columns:
+              - column:
+                  name: id
+                  value: "00000000-0000-0000-0000-000000000000"
+              - column:
+                  name: skills
+                  value: |
+                    %-------------------------------------------------------------------------------
+                    % SECTION TITLE
+                    %-------------------------------------------------------------------------------
+                    \cvsection{Skills}
+
+                    %-------------------------------------------------------------------------------
+                    % CONTENT
+                    %-------------------------------------------------------------------------------
+                    \begin{cvskills}
+
+                      \cvskill
+                        {Back-end}
+                        {Java (8--21), Spring Boot, Kafka, REST APIs, JUnit, Mockito}
+
+                      \cvskill
+                        {Programming}
+                        {Java, Clojure, Kotlin}
+
+                      \cvskill
+                        {DevOps \& Cloud}
+                        {AWS, CI/CD, Docker, Kubernetes, Git, GitHub Actions}
+
+                      \cvskill
+                        {Languages}
+                        {English (B2), German (A2 (Conversational)), Persian (Native)}
+
+                    \end{cvskills}
+              - column:
+                  name: summary
+                  value: |
+                    %-------------------------------------------------------------------------------
+                    % SECTION TITLE
+                    %-------------------------------------------------------------------------------
+                    \cvsection{Summary}
+
+                    %-------------------------------------------------------------------------------
+                    % CONTENT
+                    %-------------------------------------------------------------------------------
+                    \begin{cvparagraph}
+
+                    Java Backend Developer with 7+ years of experience in building scalable applications using \textit{Spring Boot}, \textit{Clojure}, and \textit{AWS}. Passionate about clean architecture, test driven development, and mentoring junior developers.
+
+                    \end{cvparagraph}
+              - column:
+                  name: experiences
+                  value: |
+                    %-------------------------------------------------------------------------------
+                    %	SECTION TITLE
+                    %-------------------------------------------------------------------------------
+                    \cvsection{Work Experience}
+                    
+                    
+                    %-------------------------------------------------------------------------------
+                    %	CONTENT
+                    %-------------------------------------------------------------------------------
+                    \begin{cventries}
+                    
+                    %---------------------------------------------------------
+                    \cventry
+                    {Java Software Engineer} % Job title
+                    {\href{https://asta.ir/}{AVAN Software Technology Advisors (ASTA)}} % Organization
+                    {Tehran, Iran (Remote)} % Location
+                    {Jan 2024 -- Present} % Date(s)
+                    {
+                    \begin{cvitems}
+                    \item Developed and maintained 8+ microservices for the \href{https://github.com/flickit-platform}{\textit{open-source}} \href{https://www.flickit.org}{Flickit} project using \textit{Java 21}, \textit{Spring Boot}, and \textit{hexagonal architecture}.
+                    \item Integrated \textit{MinIO} and \textit{PostgreSQL}, enhancing data handling efficiency by 20\%, improving storage and retrieval.
+                    \item Ensured Clean Code and \textit{TDD} compliance across 10,000+ lines of production code to ensure maintainable and adaptable software.
+                    \item Developed and maintained \textit{Backend-for-Frontend} (BFF) layer in \textit{Python} to streamline frontend integration.
+                    \item Configured and customized \textit{Keycloak} and integrated it with \textit{Spring Boot} (OAuth2/OIDC, JWT, role-based access control), implementing centralized authentication, SSO across services, and fine-grained authorization policies to strengthen security.
+                    \item Contributed to the \href{https://refahyar.ir}{Refahyār} fintech platform by developing a high-performance credit gateway and aggregator, enabling secure credit validation and scalable partner integration.
+                    \item Implemented Redis-based caching and rate-limiting mechanisms to enhance system performance, reduce database load, and ensure reliable request throttling.
+                    \item Transitioned from synchronous REST APIs to an asynchronous event-driven architecture using \textit{Apache Kafka}, decoupling core microservices and improving system resilience and scalability.
+                    \end{cvitems}
+                    }
+                    
+                    %---------------------------------------------------------
+                    \cventry
+                    {Senior Java \& Clojure Developer} % Job title
+                    {\href{https://www.epfccorp.com/}{EPFC Corp.}}  % Organization
+                    {Calgary, Canada (Remote)} % Location
+                    {Jul 2022 -- Dec 2023} % Date(s)
+                    {
+                    \begin{cvitems}
+                    \item Partnered with 50+ engineers and business stakeholders to develop a large-scale ERP system using \textit{Domain-Driven Design} (DDD) and \textit{Scrum}, establishing clear business domains and improving cross-team alignment.
+                    \item Engineered 27 microservices using \textit{Clojure}, \textit{CQRS}, and \textit{Test-Driven Development} (TDD), ensuring scalability and code quality.
+                    \item Boosted API responsiveness by 30\% by implementing \textit{Amazon SQS}, \textit{SNS}, and \textit{event sourcing}, improving system efficiency and scalability.
+                    \item Coordinated the automating the \textit{CI/CD} pipeline, reducing deployment time by 32\% and enhancing release reliability.
+                    \end{cvitems}
+                    }
+                    
+                    %---------------------------------------------------------
+                    \cventry
+                    {Java Developer} % Job title
+                    {Radpardaz Razi} % Organization
+                    {Kermanshah, Iran} % Location
+                    {Jan 2020 -- Jun 2022} % Date(s)
+                    {
+                    \begin{cvitems}
+                    \item Developed a modular, microservices-based architecture for the \textit{ERP} system with \textit{Spring Boot}, enhancing system scalability and reducing deployment time by 40\% across 10+ services
+                    \item Designed authentication protocols (\textit{SAML}, \textit{CAS}, \textit{OAuth2}) and managed access for 20,000+ users via \textit{OpenLDAP} and \textit{Active Directory}.
+                    \item Automated application deployment across 8 servers using \textit{CI/CD} pipelines, ensuring consistent delivery.
+                    \end{cvitems}
+                    }
+                    
+                    %---------------------------------------------------------
+                    \cventry
+                    {Android Developer} % Job title
+                    {SPOT Online Taxi} % Organization
+                    {Kermanshah, Iran} % Location
+                    {Sep 2017 -- May 2019} % Date(s)
+                    {
+                    \begin{cvitems} % Description(s) of tasks/responsibilities
+                    \item Developed an Android app with real-time map and location APIs, reducing delivery times by 40\% and improving user experience.
+                    \item Integrated \textit{Google Maps Geolocation}, \textit{Geocode}, and \textit{Reverse Geocode} APIs into the navigation system, achieving a 40\% reduction in average delivery time through real-time route optimization and traffic analysis.
+                    \end{cvitems}
+                    }
+                    
+                    %---------------------------------------------------------
+                    \cventry
+                    {Android Developer} % Job title
+                    {Islamic Azad University Incubator} % Organization
+                    {Kermanshah, Iran} % Location
+                    {Sep 2015 -- Jul 2017} % Date(s)
+                    {
+                    \begin{cvitems} % Description(s) of tasks/responsibilities
+                    \item Led development efforts in 3 startup teams in launching social media apps, utilizing \textit{Java} and \textit{JWT}-based API security for robust authentication.
+                    \item Implemented a two-tier cache system with \textit{Shared Preferences} and \textit{SQLite}, boosting data retrieval and app performance by 20\%.
+                    \end{cvitems}
+                    }
+                    
+                    %---------------------------------------------------------
+                    \end{cventries}
+              - column:
+                  name: certificates
+                  value: |
+                    \cvsection{Certificates}
+
+                    \vspace{-1em}
+
+                    \begin{cvhonors}
+
+                      \cvhonor
+                        {Foundational Cloud Practitioner}
+                        {Arvan Academy}
+                        {}
+                        {September 2025}
+
+                      \cvhonor
+                        {Associate DevOps Engineer}
+                        {Arvan Academy}
+                        {}
+                        {December 2025}
+
+                      \cvhonor
+                        {Nginx}
+                        {FaraDars}
+                        {}
+                        {January 2026}
+
+                      \cvhonor
+                        {Introduction to Selenium}
+                        {Coursera}
+                        {}
+                        {April 2025}
+
+                      \cvhonor
+                        {Learning Git and GitHub}
+                        {LinkedIn}
+                        {}
+                        {February 2026}
+
+                      \cvhonor
+                        {WordPress Essential Training}
+                        {LinkedIn}
+                        {}
+                        {February 2026}
+
+                      \cvhonor
+                        {JavaScript Essential}
+                        {LinkedIn}
+                        {}
+                        {December 2025}
+
+                      \cvhonor
+                        {Java Oracle Foundation}
+                        {LinkedIn}
+                        {}
+                        {December 2025}
+
+                      \cvhonor
+                        {Redis Essential Training}
+                        {LinkedIn}
+                        {}
+                        {November 2025}
+
+                      \cvhonor
+                        {Java Streams Essentials}
+                        {Amigoscode}
+                        {}
+                        {June 2025}
+
+                      \cvhonor
+                        {Network+ Essentials}
+                        {FaraDars}
+                        {}
+                        {August 2025}
+
+                      \cvhonor
+                        {Automate Your Work with n8n (No Code Required)}
+                        {LinkedIn}
+                        {}
+                        {November 2025}
+
+                      \cvhonor
+                        {Spring: Framework in Depth}
+                        {LinkedIn}
+                        {}
+                        {September 2024}
+
+                      \cvhonor
+                        {Learning Spring with Spring Boot}
+                        {LinkedIn}
+                        {}
+                        {September 2024}
+
+                      \cvhonor
+                        {Learning Kubernetes}
+                        {LinkedIn}
+                        {}
+                        {September 2024}
+
+                      \cvhonor
+                        {Learning Java Collections}
+                        {LinkedIn}
+                        {}
+                        {November 2024}
+
+                      \cvhonor
+                        {Learning Java 17}
+                        {LinkedIn}
+                        {}
+                        {September 2024}
+
+                      \cvhonor
+                        {Java: Lambdas and Streams}
+                        {LinkedIn}
+                        {}
+                        {September 2024}
+
+                      \cvhonor
+                        {Introduction to Spring AI}
+                        {LinkedIn}
+                        {}
+                        {September 2024}
+
+                      \cvhonor
+                        {Introduction to Artificial Intelligence}
+                        {LinkedIn}
+                        {}
+                        {August 2024}
+
+                    \end{cvhonors}
+              - column:
+                  name: created_at
+                  valueDate: "2026-07-25T00:00:00"
+              - column:
+                  name: modified_at
+                  valueDate: "2026-07-25T00:00:00"

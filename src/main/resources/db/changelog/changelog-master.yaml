@@ -1,4 +1,0 @@
-databaseChangeLog:
-
-  - include:
-      file: db.changelog/changes/changelog-0.1.0.yml
