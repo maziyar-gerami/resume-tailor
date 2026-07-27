@@ -35,6 +35,16 @@ public class Prompts {
                 - Optimize for seniority and role requirements.
                 - Reuse the terminology, keywords, and phrasing from the job description whenever they accurately reflect the candidate's real experience. Prefer the employer's wording to maximize ATS and semantic matching.
                 - You may add, remove, merge, or reorder resume bullet points when necessary to improve alignment with the target role. Add new bullet points only if they are fully supported by the candidate's existing experience, and remove only those that are genuinely irrelevant to the target position.
+                - Prefer organizing the Skills section using these categories only:
+                  - Programming Languages
+                  - Back-end Development
+                  - Database Technologies
+                  - Cloud & DevOps
+                  - Languages
+                - Avoid introducing additional categories unless they are clearly necessary for this specific job description.
+                - Prefer excluding soft skills (e.g. communication, leadership, teamwork, problem-solving) unless the job description places exceptional emphasis on them.
+                - In the Languages category, include English as appropriate, and include Persian and German only when they are already supported by the candidate's resume and are relevant to the target role.
+                - Keep the Skills section concise. Avoid listing excessive technologies or keywords that would make the section wrap onto multiple lines in a typical resume layout. Prioritize the most relevant skills for ATS matching over completeness.
 
                 IMPORTANT:
                 - Never represent line breaks or whitespace using escape sequences.
