@@ -7,7 +7,7 @@ import lombok.Value;
 
 public interface ResumeTailorUseCase {
 
-    Result tailor(Param param);
+    void tailor(Param param);
 
     @Value
     class Param {
@@ -23,11 +23,5 @@ public interface ResumeTailorUseCase {
             this.jobTitle = jobTitle;
             this.jobDescription = jobDescription;
         }
-    }
-
-    record Result(String summary,
-                  String skills,
-                  String experiences,
-                  String certificates) {
     }
 }

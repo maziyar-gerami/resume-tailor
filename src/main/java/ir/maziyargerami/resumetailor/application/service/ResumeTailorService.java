@@ -31,7 +31,7 @@ public class ResumeTailorService implements ResumeTailorUseCase {
 
     @SneakyThrows
     @Override
-    public Result tailor(Param param) {
+    public void tailor(Param param) {
 
         var resume = loadResumePort.load(MY_RESUME_ID);
 
@@ -43,12 +43,6 @@ public class ResumeTailorService implements ResumeTailorUseCase {
         var tailoredCertificates = createCertificatesPort.createCertificates(jobDescription, resume.certificates());
 
         writeFiles(tailoredSummary, tailoredSkills, tailoredExperiences, tailoredCertificates);
-
-        return new Result(
-                tailoredSummary,
-                tailoredSkills,
-                tailoredExperiences,
-                tailoredCertificates);
     }
 
     private static void writeFiles(String tailoredSummary, String tailoredSkills, String tailoredExperiences, String tailoredCertificates) throws IOException {
