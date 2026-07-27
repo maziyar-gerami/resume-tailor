@@ -5,9 +5,11 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Builder;
 import lombok.Value;
 
+import java.io.File;
+
 public interface ResumeTailorUseCase {
 
-    void tailor(Param param);
+    File tailor(Param param);
 
     @Value
     class Param {
