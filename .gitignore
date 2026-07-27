@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+/certificates.tex
+/experience.tex
+/skills.tex
+/summary.tex
+/*.tex
+/latex-resume-file/certificates.tex
