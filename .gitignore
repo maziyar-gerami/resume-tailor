@@ -37,3 +37,6 @@ build/
 /summary.tex
 /*.tex
 /latex-resume-file/certificates.tex
+/latex-resume-file/experience.tex
+/latex-resume-file/skills.tex
+/latex-resume-file/summary.tex
