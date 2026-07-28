@@ -28,7 +28,7 @@ public class LatexAdapter implements CreateResumePort {
 
         ProcessBuilder processBuilder = new ProcessBuilder(
                 LATEX_COMMAND,
-                LATEX_FILE_NAME
+                LATEX_RESUME_FILE_NAME
         );
 
         processBuilder.directory(new File(LATEX_FOLDER));

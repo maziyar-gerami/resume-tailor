@@ -1,7 +1,7 @@
 databaseChangeLog:
 
   - changeSet:
-      id: 001-create-user-table
+      id: 001-create-resume-table
       author: Maziyar
       changes:
         - createTable:
@@ -15,22 +15,22 @@ databaseChangeLog:
                     nullable: false
               - column:
                   name: skills
-                  type: varchar(5000)
+                  type: text
                   constraints:
                     nullable: false
               - column:
                   name: experiences
-                  type: varchar(50000)
+                  type: text
                   constraints:
                     nullable: false
               - column:
                   name: summary
-                  type: varchar(5000)
+                  type: text
                   constraints:
                     nullable: false
               - column:
                   name: certificates
-                  type: varchar(5000)
+                  type: text
                   constraints:
                     nullable: false
               - column:
@@ -328,3 +328,116 @@ databaseChangeLog:
               - column:
                   name: modified_at
                   valueDate: "2026-07-25T00:00:00"
+
+  - changeSet:
+      id: 003-create-cover-letter-table
+      author: Maziyar
+      changes:
+        - createTable:
+            tableName: rt_cover_letter
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: body
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp without time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: modified_at
+                  type: timestamp without time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 004-insert-default-cover-letter-template
+      author: Maziyar
+      changes:
+        - insert:
+            tableName: rt_cover_letter
+            columns:
+              - column:
+                  name: id
+                  value: "00000000-0000-0000-0000-000000000000"
+
+              - column:
+                  name: body
+                  value: |
+                    %!TEX TS-program = xelatex
+                    %!TEX encoding = UTF-8 Unicode
+                    
+                    \documentclass[11pt, a4paper]{awesome-cv}
+                    
+                    \geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
+                    
+                    \colorlet{awesome}{awesome-red}
+                    
+                    \setbool{acvSectionColorHighlight}{true}
+                    
+                    \name{Maziyar}{Gerami}
+                    \position{Java Backend Software Engineer}
+                    
+                    \email{contact@maziyar-gerami.ir}
+                    \homepage{www.maziyar-gerami.ir}
+                    
+                    \recipient
+                      {Company Recruitment Team}
+                      {Company Address}
+                    
+                    \letterdate{\today}
+                    
+                    \lettertitle{Job Application for Software Engineer}
+                    
+                    \letteropening{Dear Hiring Team,}
+                    
+                    \letterclosing{Sincerely,}
+                    
+                    \begin{document}
+                    
+                    \makecvheader[R]
+                    
+                    \makecvfooter
+                      {\today}
+                      {Maziyar Gerami~~~·~~~Cover Letter}
+                      {}
+                    
+                    \makelettertitle
+                    
+                    \begin{cvletter}
+                    
+                    \lettersection{About Me}
+                    
+                    Generated about me section.
+                    
+                    \lettersection{Why This Company?}
+                    
+                    Generated company motivation section.
+                    
+                    \lettersection{Why Me?}
+                    
+                    Generated candidate matching section.
+                    
+                    \end{cvletter}
+                    
+                    \makeletterclosing
+                    
+                    \end{document}
+
+              - column:
+                  name: created_at
+                  valueComputed: CURRENT_TIMESTAMP
+
+              - column:
+                  name: modified_at
+                  valueComputed: CURRENT_TIMESTAMP

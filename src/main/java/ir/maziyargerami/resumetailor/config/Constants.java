@@ -17,7 +17,7 @@ public class Constants {
     public static final String LATEX_FOLDER = "latex-resume-file";
     public static final String LATEX_RESUME_FOLDER = "latex-resume-file/resume";
     public static final String LATEX_COMMAND = "lualatex";
-    public static final String LATEX_FILE_NAME = "resume.tex";
+    public static final String LATEX_RESUME_FILE_NAME = "resume.tex";
     public static final String RESUME_FILE_NAME = "resume.pdf";
 
 }

@@ -19,6 +19,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 
 import static ir.maziyargerami.resumetailor.config.Constants.*;
 import static java.nio.file.Files.writeString;
@@ -42,10 +43,15 @@ public class ResumeTailorService implements ResumeTailorUseCase {
         var resume = loadResumePort.load(MY_RESUME_ID);
         var jobDescription = param.getJobDescription();
 
-        var tailoredSummary = createSummaryPort.createSummary(jobDescription, resume.summary());
-        var tailoredSkills = createSkillsPort.createSkills(jobDescription, resume.skills());
-        var tailoredExperiences = createExperiencesPort.createExperiences(jobDescription, resume.experiences());
-        var tailoredCertificates = createCertificatesPort.createCertificates(jobDescription, resume.certificates());
+        var summaryFuture = CompletableFuture.supplyAsync(() -> createSummaryPort.createSummary(jobDescription, resume.summary()));
+        var skillsFuture = CompletableFuture.supplyAsync(() -> createSkillsPort.createSkills(jobDescription, resume.skills()));
+        var experiencesFuture = CompletableFuture.supplyAsync(() ->createExperiencesPort.createExperiences(jobDescription, resume.experiences()));
+        var certificatesFuture = CompletableFuture.supplyAsync(() ->createCertificatesPort.createCertificates(jobDescription, resume.certificates()));
+
+        String tailoredSummary = summaryFuture.join();
+        String tailoredSkills = skillsFuture.join();
+        String tailoredExperiences = experiencesFuture.join();
+        String tailoredCertificates = certificatesFuture.join();
 
         Map<String, File> files = createFiles(tailoredSummary, tailoredSkills, tailoredExperiences, tailoredCertificates);
 
